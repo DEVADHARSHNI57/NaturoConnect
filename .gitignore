@@ -1,5 +1,46 @@
-# Angular
+# Operating system
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDE and editor
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Angular / Node.js
 node_modules/
 dist/
 .angular/
 coverage/
+tmp/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm/
+.eslintcache
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+
+# .NET / ASP.NET Core
+[Bb]in/
+[Oo]bj/
+*.dll
+*.exe
+*.pdb
+*.cache
+*.log
+TestResults/
+.vs/
+appsettings.*.json
+!appsettings.json
+!appsettings.Development.json
