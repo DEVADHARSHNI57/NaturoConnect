@@ -1,0 +1,6 @@
+@naturoconnect_backend_HostAddress = http://localhost:5048
+
+GET {{naturoconnect_backend_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
