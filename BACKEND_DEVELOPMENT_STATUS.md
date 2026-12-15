@@ -1,7 +1,7 @@
 # NaturoConnect Backend Development Status
 
 **Status reviewed:** 2026-12-15
-**Backend project:** `backend/naturoconnect-backend/naturoConnect-backend/naturoConnect-backend.csproj`
+**Backend project:** `backend/naturoconnect-backend/naturoconnect-backend.csproj`
 **Framework:** .NET 10 (`net10.0`), ASP.NET Core, EF Core/Identity/JWT packages 10.0.16. This is not a .NET 8 project.
 
 ## Verification basis
@@ -74,7 +74,7 @@ The Angular project currently contains a starter shell: `app.routes.ts` has no r
 
 Suggested integration sequence:
 
-1. Configure a frontend API base URL for the local backend (`http://localhost:5177` from the backend Development launch profile); use environment-specific URLs rather than hard-coding it in feature components.
+1. Configure a frontend API base URL for the local backend (`http://localhost:5048` from the backend Development launch profile); use environment-specific URLs rather than hard-coding it in feature components.
 2. Add typed Angular API services and request/response types matching the backend DTOs.
 3. Implement register/login forms; persist the returned access token using an explicitly chosen client-side security strategy.
 4. Add an HTTP interceptor to attach the JWT bearer access token in the `Authorization` header for protected API requests and handle 401/403 responses.
