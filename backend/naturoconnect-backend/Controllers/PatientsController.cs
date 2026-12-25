@@ -1,9 +1,9 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using naturoConnect_backend.DTOs.Patients;
-using naturoConnect_backend.Services.Interfaces;
+using NaturoConnect.Application.DTOs.Patients;
+using NaturoConnect.Application.Services;
 
-namespace naturoConnect_backend.Controllers;
+namespace NaturoConnect.API.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]

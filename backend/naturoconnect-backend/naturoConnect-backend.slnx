@@ -1,3 +1,6 @@
 <Solution>
+  <Project Path="../NaturoConnect.Application/NaturoConnect.Application.csproj" />
+  <Project Path="../NaturoConnect.Domain/NaturoConnect.Domain.csproj" />
+  <Project Path="../NaturoConnect.Infrastructure/NaturoConnect.Infrastructure.csproj" />
   <Project Path="naturoconnect-backend.csproj" />
 </Solution>

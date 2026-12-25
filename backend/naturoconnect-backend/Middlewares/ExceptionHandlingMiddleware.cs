@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc;
 
-namespace naturoConnect_backend.Middlewares;
+namespace NaturoConnect.API.Middlewares;
 
 public class ExceptionHandlingMiddleware
 {

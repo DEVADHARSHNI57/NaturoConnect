@@ -70,18 +70,14 @@ These feature areas are not represented by models/services/controllers in the ac
 
 ## Angular integration status and handoff
 
-The Angular project currently contains a starter shell: `app.routes.ts` has no routes, `app.config.ts` only provides error listeners and routing, and the inspected `src/app` contains no API service, authentication state, HTTP interceptor, or feature pages. The frontend package has Angular dependencies, but backend endpoints are not wired to it yet.
+The Angular project now has a responsive Phase 2 UI, Phase 3 typed API clients, and Phase 4 patient authentication. Patient registration calls `POST /api/Patients/register` and then signs in through `POST /api/Auth/login`; the shared sign-in page supports patient and administrator roles. The app verifies the login session with `GET /api/Auth/me`, keeps the access token in memory only, and clears it on logout or token expiry. The bearer-token interceptor attaches tokens only to the configured backend API. Patient routes and the admin landing route have role guards; backend authorization remains authoritative. The dashboard-only wellness-guide placeholder is labeled "Available soon" and does not connect to an LLM. The local development API base is configured; the production API base is intentionally unset pending a deployment URL. Patient profile and hospital pages are still presentation previews and are not wired to the API services. The admin landing page is a placeholder; operational admin workflows and Super Admin provisioning remain undefined.
 
 Suggested integration sequence:
 
-1. Configure a frontend API base URL for the local backend (`http://localhost:5048` from the backend Development launch profile); use environment-specific URLs rather than hard-coding it in feature components.
-2. Add typed Angular API services and request/response types matching the backend DTOs.
-3. Implement register/login forms; persist the returned access token using an explicitly chosen client-side security strategy.
-4. Add an HTTP interceptor to attach the JWT bearer access token in the `Authorization` header for protected API requests and handle 401/403 responses.
-5. Add route guards for UX only; retain server authorization as the security boundary.
-6. Wire patient profile and hospital list/details pages to their endpoints.
-7. Add admin workflows only after role-aware navigation and the initial Super Admin provisioning process are defined.
-8. Confirm CORS origin and backend URL in each environment; do not enable credentialed CORS unless cookie authentication is intentionally introduced.
+1. Provide the production API URL before deployment; the development base URL is `http://localhost:5048` from the backend Development launch profile. Keep environment-specific URLs outside feature components.
+2. Wire patient profile and hospital list/details pages to their typed API services.
+3. Add admin workflows only after the initial Super Admin provisioning process and expected role-specific UX are defined.
+4. Confirm CORS origin and backend URL in each environment; do not enable credentialed CORS unless cookie authentication is intentionally introduced.
 
 ## Recommended next steps
 
@@ -90,5 +86,5 @@ Suggested integration sequence:
 3. Implement Doctor service/controller and State/City read APIs needed by hospital forms.
 4. Define the booking and package domain/data requirements before creating those entities and endpoints.
 5. Add migrations for subsequent model changes and explicitly apply/verify them against the intended database.
-6. Add Angular API clients, auth state/interceptor, routes, and feature pages.
+6. Connect the patient profile and hospital directory/details pages to the existing Angular API clients.
 7. Configure production secrets, origins, TLS, logging, and database connection settings, then run end-to-end tests against the deployed environment.

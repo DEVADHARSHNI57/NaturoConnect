@@ -4,15 +4,15 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
-using naturoConnect_backend.Data;
-using naturoConnect_backend.Models;
-using naturoConnect_backend.Middlewares;
-using naturoConnect_backend.Repositories.Implementations;
-using naturoConnect_backend.Repositories.Interfaces;
-using naturoConnect_backend.Services.Implementations;
-using naturoConnect_backend.Services.Interfaces;
+using NaturoConnect.Infrastructure.Data;
+using NaturoConnect.Domain.Entities;
+using NaturoConnect.API.Middlewares;
+using NaturoConnect.Infrastructure.Repositories;
+using NaturoConnect.Infrastructure.Services;
+using NaturoConnect.Application.Repositories;
+using NaturoConnect.Application.Services;
 
-namespace naturoConnect_backend
+namespace NaturoConnect.API
 {
     public class Program
     {
