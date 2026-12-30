@@ -9,6 +9,7 @@ using NaturoConnect.Domain.Entities;
 using NaturoConnect.API.Middlewares;
 using NaturoConnect.Infrastructure.Repositories;
 using NaturoConnect.Infrastructure.Services;
+using NaturoConnect.Infrastructure.Services.Implementations.AI;
 using NaturoConnect.Application.Repositories;
 using NaturoConnect.Application.Services;
 
@@ -82,6 +83,19 @@ namespace NaturoConnect.API
             builder.Services.AddScoped<IPatientService, PatientService>();
             builder.Services.AddScoped<IHospitalService, HospitalService>();
             builder.Services.AddScoped<IHospitalAdminService, HospitalAdminService>();
+            builder.Services.AddHttpClient<IAiService, OllamaAiService>((serviceProvider, client) =>
+            {
+                var configuration = serviceProvider.GetRequiredService<IConfiguration>();
+                var baseUrl = configuration["Ollama:BaseUrl"]
+                    ?? throw new InvalidOperationException("Ollama configuration 'Ollama:BaseUrl' is required.");
+                if (!Uri.TryCreate(baseUrl, UriKind.Absolute, out var baseAddress)
+                    || (baseAddress.Scheme != Uri.UriSchemeHttp && baseAddress.Scheme != Uri.UriSchemeHttps))
+                {
+                    throw new InvalidOperationException("Ollama configuration 'Ollama:BaseUrl' must be an absolute HTTP or HTTPS URL.");
+                }
+
+                client.BaseAddress = baseAddress;
+            });
             builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
             builder.Services.AddScoped<IUserRepository, UserRepository>();
             builder.Services.AddScoped<IPatientRepository, PatientRepository>();
