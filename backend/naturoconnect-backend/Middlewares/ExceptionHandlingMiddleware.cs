@@ -64,6 +64,14 @@ public class ExceptionHandlingMiddleware
                 StatusCodes.Status403Forbidden,
                 "Forbidden",
                 "You are not authorized to perform this operation."),
+            HttpRequestException => (
+                StatusCodes.Status502BadGateway,
+                "AI service unavailable",
+                "The AI service could not be reached or returned an error."),
+            TimeoutException => (
+                StatusCodes.Status504GatewayTimeout,
+                "AI service timed out",
+                "The AI service did not respond in time."),
             _ => (
                 StatusCodes.Status500InternalServerError,
                 "An unexpected error occurred",

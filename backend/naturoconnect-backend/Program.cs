@@ -17,7 +17,7 @@ namespace NaturoConnect.API
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -95,6 +95,8 @@ namespace NaturoConnect.API
                 }
 
                 client.BaseAddress = baseAddress;
+                // Streaming responses can legitimately run longer than HttpClient's default 100-second timeout.
+                client.Timeout = Timeout.InfiniteTimeSpan;
             });
             builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
             builder.Services.AddScoped<IUserRepository, UserRepository>();
@@ -107,6 +109,21 @@ namespace NaturoConnect.API
             builder.Services.AddOpenApi();
 
             var app = builder.Build();
+
+            using (var scope = app.Services.CreateScope())
+            {
+                var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+                await dbContext.Database.MigrateAsync();
+                var seedResult = await HospitalSeeder.SeedAsync(dbContext);
+                if (seedResult.StatesAdded > 0 || seedResult.CitiesAdded > 0 || seedResult.HospitalsAdded > 0)
+                {
+                    app.Logger.LogInformation(
+                        "Seeded database: {States} state(s), {Cities} city/cities, {Hospitals} hospital(s).",
+                        seedResult.StatesAdded,
+                        seedResult.CitiesAdded,
+                        seedResult.HospitalsAdded);
+                }
+            }
 
             // Configure the HTTP request pipeline.
             app.UseMiddleware<ExceptionHandlingMiddleware>();
