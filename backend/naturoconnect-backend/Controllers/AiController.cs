@@ -1,4 +1,3 @@
-using System.Text.Json;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using NaturoConnect.API.Models.AI;
@@ -11,7 +10,7 @@ namespace NaturoConnect.API.Controllers;
 [Authorize]
 public sealed class AiController : ControllerBase
 {
-    private const string OutOfScopeResponse = "I can help only with questions about naturopathy hospitals in India and the services they offer.";
+    private const string OutOfScopeResponse = "I can only help with naturopathy-related questions and naturopathy hospital information in India. I can't provide medical advice.";
     private readonly IAiService _aiService;
 
     public AiController(IAiService aiService)
@@ -20,6 +19,7 @@ public sealed class AiController : ControllerBase
     }
 
     [HttpPost("chat")]
+    [Produces("text/plain")]
     public async Task Chat([FromBody] AiChatRequest request, CancellationToken cancellationToken)
     {
         Response.ContentType = "text/plain; charset=utf-8";
@@ -29,6 +29,7 @@ public sealed class AiController : ControllerBase
         if (!await _aiService.IsInScopeAsync(request.Message, cancellationToken))
         {
             await Response.WriteAsync(OutOfScopeResponse, cancellationToken);
+            await Response.Body.FlushAsync(cancellationToken);
             return;
         }
 

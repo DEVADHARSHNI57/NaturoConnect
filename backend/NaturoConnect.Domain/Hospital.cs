@@ -18,6 +18,9 @@ public class Hospital
     [StringLength(500)]
     public string Address { get; set; } = string.Empty;
 
+    [StringLength(30)]
+    public string? Phone { get; set; }
+
     [Required]
     [ForeignKey(nameof(City))]
     public int CityId { get; set; }
